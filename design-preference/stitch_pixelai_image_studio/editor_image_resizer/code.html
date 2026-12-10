@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer — PixelAI Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'light-primary': '#5B21B6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F3FF',
+        'light-on-tertiary-container': '#5B21B6',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#C4B5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#C4B5FD',
+        'dark-on-primary': '#2E1065',
+        'dark-primary-container': '#5B21B6',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#1E293B',
+        'dark-secondary-container': '#334155',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#DDD6FE',
+        'dark-on-tertiary': '#3B0764',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#263348',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#111827',
+        'dark-inverse-primary': '#6D28D9',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent Dashboard Sidebar -->
+    <aside class="hidden lg:flex w-60 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-[1024px] flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="#overview" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">PixelAI</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Workspace navigation">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#bg-remover" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+            <span>Background Remover</span>
+          </a>
+          <a href="#resizer" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+            <span>Image Resizer</span>
+          </a>
+          <a href="#compressor" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compress</span>
+            <span>Image Compressor</span>
+          </a>
+          <a href="#filters" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span>Image Filters</span>
+          </a>
+          <a href="#converter" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            <span>Format Converter</span>
+          </a>
+          <div class="my-2 border-t border-light-outline-variant"></div>
+          <a href="#credits" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span>Buy Credits</span>
+          </a>
+          <a href="#logout" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0dRybX7bzeAAij7loEP8txc2TK6nM9sr58wpqYnC8LmcmGHboQQthQv_SOVTWkoIRoE7vlUOQOKeYNaLQBnv18kKQtbyY7F2vjmerQMyFNnImRtxL69sg4mHgijlw0NEKau3jGIE7eM-jEGzFz9UE58T0l5i2Zd2smlBSSZx9BZ15WeO-UYHpR7lz4sMX2_O3XKWnSX2wmrUoPyKyVE12yZxLYvHeTpeHeXfw8BQahMKB0Lz7" alt="Aarav Mehta" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface truncate">Aarav Mehta</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant truncate">aarav@studio.in</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Balance</span>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">142 credits</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Editor Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+            </span>
+            <h1 class="font-headline text-title-lg text-light-on-surface">Image Resizer</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+            <span>142 credits</span>
+          </span>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            <span class="text-label-lg">Reset</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span class="text-label-lg">Download</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+        <!-- Canvas -->
+        <section class="lg:col-span-8 xl:col-span-9 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface">mirrorless-camera.jpg</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Original: 2400×1800</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-sm tabular-nums">Target: 1080×810 px</span>
+            </div>
+
+            <div class="relative w-full aspect-[4/3] max-h-[520px] rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center p-gutter-lg">
+              <div class="relative border-2 border-dashed border-light-primary rounded overflow-hidden shadow-sm max-w-full max-h-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWRCmn4XzANgvIPFTgjGEPO-i7LJy2lMCNi6O2ZJyMx11UI1O9AakNMQxiTtSB46pNptzyqNEdKCHPZDezXZUDvymo_m8VqhTdPF_p_zRvCPHi6laW-9g-qnkgDyuMBcWqhrtSFkVFLnPgYfbUlJI8wQJ2suyeAIjctwqRardEw4M0lrVaM58k8xwox95vqZrNTI7ORIA8KvXp2o29hD0yJeEh6OrhWeMp7OBX6MwhZ8uKcImN" alt="Camera photo resize preview" class="w-full h-full object-cover max-h-[440px]">
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-light-inverse-surface text-light-inverse-on-surface font-mono text-label-sm tabular-nums">1080 × 810</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Settings Panel: Image Resizer -->
+        <aside class="lg:col-span-4 xl:col-span-3 bg-light-surface border-t lg:border-t-0 lg:border-l border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface mb-1">Resize Dimensions</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Set exact pixel dimensions or pick a standard preset.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface">Width (px)</span>
+                <input type="number" value="1080" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface">Height (px)</span>
+                <input type="number" value="810" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <label class="flex items-center justify-between p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+              <span class="font-label text-label-md text-light-on-surface">Maintain aspect ratio</span>
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+            </label>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface">Preset Dimensions</span>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <button type="button" class="p-2 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container font-label text-label-sm text-left">
+                  <div class="font-medium">Instagram</div>
+                  <div class="font-mono text-label-sm opacity-80">1080×1080</div>
+                </button>
+                <button type="button" class="p-2 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">
+                  <div class="font-medium">Full HD</div>
+                  <div class="font-mono text-label-sm text-light-on-surface-variant">1920×1080</div>
+                </button>
+                <button type="button" class="p-2 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">
+                  <div class="font-medium">HD Video</div>
+                  <div class="font-mono text-label-sm text-light-on-surface-variant">1280×720</div>
+                </button>
+                <button type="button" class="p-2 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">
+                  <div class="font-medium">Square Thumb</div>
+                  <div class="font-mono text-label-sm text-light-on-surface-variant">600×600</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+              <span class="text-label-lg">Resize Image</span>
+            </button>
+            <p class="font-label text-label-sm text-light-on-surface-variant text-center tabular-nums">Credit cost: 1 credit</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

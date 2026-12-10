@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelAI — Professional Image Editing. Powered by AI.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'light-primary': '#5B21B6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F3FF',
+        'light-on-tertiary-container': '#5B21B6',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#111827',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#C4B5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#C4B5FD',
+        'dark-on-primary': '#2E1065',
+        'dark-primary-container': '#5B21B6',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#1E293B',
+        'dark-secondary-container': '#334155',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#DDD6FE',
+        'dark-on-tertiary': '#3B0764',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#263348',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#111827',
+        'dark-inverse-primary': '#6D28D9',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .checkerboard-bg {
+      background-color: #ffffff;
+      background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">PixelAI</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Main navigation">
+          <a href="#home" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#tools" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Tools</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">How It Works</a>
+          <a href="#pricing" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-tertiary -->
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded text-light-on-surface font-label hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Sign In</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Get Started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section id="home" class="bg-light-surface border-b border-light-outline-variant py-12 lg:py-20">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+                Professional Image Editing. Powered by AI.
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Remove backgrounds, resize, compress, enhance, and convert your images effortlessly — all in one powerful workspace.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Start Editing for Free</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#tools" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Explore Tools</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">10 free credits. No credit card required.</span>
+            </div>
+          </div>
+
+          <!-- Interactive Before/After Background Removal Preview -->
+          <div class="lg:col-span-6">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+              <div class="flex items-center justify-between mb-gutter-sm px-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original Studio Shot</span>
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Transparent Cutout</span>
+              </div>
+
+              <div class="relative w-full aspect-[4/3] rounded-md overflow-hidden border border-light-outline-variant select-none" id="hero-compare-box">
+                <!-- After (Transparent checkerboard simulation) -->
+                <div class="absolute inset-0 checkerboard-bg flex items-center justify-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWN8_EFgiBXZUfE2cVCKPhnQWoJKbGVmEhRAlL-JGDHLZVCG3yqjt7l1ZXjiJPqe9teBfoGKnC7qeoZUYqMvjh0uwFEiCO1elf4ivroG-jT-FLy1M2BvxB1UrHrr871oM66OO-kSVy4KHe0THxip7G2DwAriFqP5XVEVq8fdSI9UxPTqZkjiv1ocTR0rxBhcaVjsg2UzBdfHcUdhmira8pup6ELkxSdOcwrdBamTZmyAPpxCQ4x86hlwc" alt="Studio headphones with background removed" class="w-full h-full object-cover mix-blend-multiply opacity-95">
+                </div>
+                <!-- Before (Original) -->
+                <div id="hero-before-layer" class="absolute inset-0 overflow-hidden" style="width: 52%;">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWN8_EFgiBXZUfE2cVCKPhnQWoJKbGVmEhRAlL-JGDHLZVCG3yqjt7l1ZXjiJPqe9teBfoGKnC7qeoZUYqMvjh0uwFEiCO1elf4ivroG-jT-FLy1M2BvxB1UrHrr871oM66OO-kSVy4KHe0THxip7G2DwAriFqP5XVEVq8fdSI9UxPTqZkjiv1ocTR0rxBhcaVjsg2UzBdfHcUdhmira8pup6ELkxSdOcwrdBamTZmyAPpxCQ4x86hlwc" alt="Original studio photograph of matte black headphones" class="w-full h-full object-cover max-w-none" style="width: 100%; height: 100%;">
+                </div>
+                <!-- Divider Line -->
+                <div id="hero-divider" class="absolute top-0 bottom-0 w-0.5 bg-light-primary pointer-events-none" style="left: 52%;">
+                  <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+                  </div>
+                </div>
+                <input id="hero-compare-range" type="range" min="5" max="95" value="52" aria-label="Compare original and background-removed image" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+              </div>
+
+              <div class="flex items-center justify-between mt-gutter-sm px-1">
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">studio-headphones.jpg · 2400×1800</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">2 credits</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Image Editing Tools Section -->
+      <section id="tools" class="bg-light-background py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg">
+          <div class="max-w-2xl mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mb-gutter-sm" data-design-text-token="headline-lg">
+              Five precision tools in one workspace
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Everything you need to prepare product photos, portraits, and web assets without switching apps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Tool 1: AI Background Remover -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="aspect-[4/3] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXTIo8Sufpe0oi3JyTsM7F6x9jbi6xEhLXAkuuFktzgSh6UQUP-Be5KV4aoIItbzsIvo0zX_yfrfPM4rQzPboj9r0qlIRyzGle0W3LzR-NS1rz1HiCr4lJ7rruEdD7BhvnaN0dELhCCsnC9L2foxAnH01zCDF8nTYwdsQMDCE5_vwx4vzz8ImdyOOp1rtao4sGBAa6Fxhpa6rrfnS-nJFyjvHHvJHoeRkI8vWjk9oJxr5gxILXHZyC" alt="Portrait background removal preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">2 credits</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI Background Remover</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Detect subjects accurately and export crisp transparent PNGs in seconds.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Try Background Remover</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Tool 2: Image Resizer -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="aspect-[4/3] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWRCmn4XzANgvIPFTgjGEPO-i7LJy2lMCNi6O2ZJyMx11UI1O9AakNMQxiTtSB46pNptzyqNEdKCHPZDezXZUDvymo_m8VqhTdPF_p_zRvCPHi6laW-9g-qnkgDyuMBcWqhrtSFkVFLnPgYfbUlJI8wQJ2suyeAIjctwqRardEw4M0lrVaM58k8xwox95vqZrNTI7ORIA8KvXp2o29hD0yJeEh6OrhWeMp7OBX6MwhZ8uKcImN" alt="Image resizer preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1 credit</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Image Resizer</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Scale to exact pixel dimensions or social presets with aspect ratio lock.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Open Resizer</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Tool 3: Image Compressor -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="aspect-[4/3] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDICKiOQJ6pgjdZgv9kzZbC-zDGw4ZB-hrEW0rYdGqd9a56F-QTIyXftTWIzpB3BwwnAfm2C1CIJ2FLSdmWpJYatOKdcxW5s82qN-KmXNIGIsF4ArvcTPUAQpjX5xWX--rbbhnp2GRNfpyDkVG9Vlx8UVoCv6yMX5JVjY_Q8p9yNuc2zv3RFogk9TCD6CpFg5pRJAmxtvKSJhqw3mrznV_Mn55MgRqK9mC3kc561UggtcoW7ZqDTw" alt="Image compressor preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1 credit</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Image Compressor</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Shrink file sizes up to 80% for faster pages while preserving visual sharpness.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Compress Image</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Tool 4: Image Filters -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="aspect-[4/3] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeuKmUlbqv-fRZoE4tVwvfC0I1welZ3izy60KGri0wZ5FRFXvyfueySfb6D61cmMXkZvF1mb1RQvUnPBnN6RX4ZRhj1TI8polhofUW8_aXe4ZgeW5BCTmhWlUrEGdf5ZD6e5mgfsWAa5ig4dlnU2XwM_uhsdUx4KwaRBnLMfhGDBWe7HsOaJ4wheN4B55ejFTm2vbE793k_6otkGhln43Fw4lfotWiRvpLBKowxGZCbMj85txSKsHMY4a54A" alt="Image filters preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1 credit</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Image Filters</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fine-tune brightness, contrast, saturation, blur, or apply clean monochrome presets.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Apply Filters</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Tool 5: Image Format Converter -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="aspect-[4/3] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWN8_EFgiBXZUfE2cVCKPhnQWoJKbGVmEhRAlL-JGDHLZVCG3yqjt7l1ZXjiJPqe9teBfoGKnC7qeoZUYqMvjh0uwFEiCO1elf4ivroG-jT-FLy1M2BvxB1UrHrr871oM66OO-kSVy4KHe0THxip7G2DwAriFqP5XVEVq8fdSI9UxPTqZkjiv1ocTR0rxBhcaVjsg2UzBdfHcUdhmira8pup6ELkxSdOcwrdBamTZmyAPpxCQ4x86hlwc" alt="Image format converter preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="w-9 h-9 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1 credit</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Image Format Converter</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Convert seamlessly between JPG, PNG, and next-gen WebP formats.</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Convert Format</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="bg-light-surface border-y border-light-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg">
+          <div class="max-w-xl mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mb-gutter-sm" data-design-text-token="headline-lg">
+              How it works
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Go from raw upload to production-ready asset in three straightforward steps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Upload your image.</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Drag and drop any JPG, PNG, or WebP file up to 10 MB directly into the workspace.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Choose an editing tool.</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Select background removal, resize dimensions, compression level, filters, or output format.</p>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download_done</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Preview and download your result.</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Inspect the side-by-side comparison slider and download your processed image immediately.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="bg-light-background py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg">
+          <div class="text-center max-w-2xl mx-auto mb-gutter-xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mb-gutter-sm" data-design-text-token="headline-lg">
+              Simple pay-as-you-go credits
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              One-time credit packs with no recurring subscriptions. Credits never expire.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Starter -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Starter</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">For quick personal edits and occasional exports.</p>
+                </div>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹99</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">/ 50 credits</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>Up to 25 background removals</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>All 5 editing tools included</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>One-time purchase, never expires</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full py-2.5 px-4 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Buy 50 Credits</span>
+              </button>
+            </article>
+
+            <!-- Pro (Most Popular) -->
+            <article class="bg-light-surface border-2 border-light-primary rounded-lg p-gutter-xl shadow-md flex flex-col justify-between gap-gutter-lg relative">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pro</h3>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Most Popular</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Best value for creators, sellers, and designers.</p>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹199</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">/ 150 credits</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>Up to 75 background removals</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>All 5 editing tools included</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>33% lower cost per credit</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full py-2.5 px-4 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-tertiary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Buy 150 Credits</span>
+              </button>
+            </article>
+
+            <!-- Premium -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Premium</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Built for high-volume e-commerce catalogs and teams.</p>
+                </div>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹499</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">/ 500 credits</span>
+                </div>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>Up to 250 background removals</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>All 5 editing tools included</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check</span>
+                    <span>Lowest rate at ₹1 per credit</span>
+                  </li>
+                </ul>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).showModal()" class="w-full py-2.5 px-4 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="text-label-lg">Buy 500 Credits</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="bg-light-surface border-t border-light-outline-variant py-section">
+        <div class="max-w-3xl mx-auto px-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mb-gutter-xl text-center" data-design-text-token="headline-lg">
+            Frequently asked questions
+          </h2>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+            <details class="group py-gutter-md" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>Which image formats and file sizes are supported?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                PixelAI supports JPG, PNG, and WebP images up to 10 MB per file. Background removal exports as a lossless transparent PNG.
+              </p>
+            </details>
+
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>How do credits work and do they expire?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Every new account starts with 10 free credits. AI Background Removal uses 2 credits per image, while Resizer, Compressor, Filters, and Format Converter use 1 credit each. Purchased credits never expire.
+              </p>
+            </details>
+
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>How accurate is the AI background removal?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Our ClearBackdrop AI pipeline preserves fine edges including hair, product contours, and transparent glass while removing complex studio or outdoor backgrounds.
+              </p>
+            </details>
+
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>How are my uploaded images stored and protected?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Images are transferred over HTTPS and stored privately in your workspace. You can permanently delete any processed image from your dashboard at any time.
+              </p>
+            </details>
+
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>What payment methods are accepted?</span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change">expand_more</span>
+              </summary>
+              <p class="mt-gutter-sm font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                All credit packs are one-time payments processed securely through Razorpay Checkout using UPI, debit/credit cards, net banking, or wallets.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">PixelAI</span>
+          <span class="font-body text-body-md text-light-on-surface-variant ml-gutter-sm" data-design-text-token="body-md">© 2026 PixelAI. All rights reserved.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#tools" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Tools</a>
+          <a href="#pricing" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Pricing</a>
+          <a href="#privacy" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Privacy Policy</a>
+          <a href="#terms" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Google Authentication Modal -->
+  <dialog id="google-auth-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="auth-modal-title" class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-xl shadow-xl max-w-md w-full backdrop:bg-light-scrim/40">
+    <div class="flex items-start justify-between mb-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface">PixelAI</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;google-auth-dialog&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <h2 id="auth-modal-title" class="font-headline text-headline-md text-light-on-surface mb-gutter-xs" data-design-text-token="headline-md">Welcome to PixelAI</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+      Sign in with your Google account to start editing images and claim 10 free credits.
+    </p>
+
+    <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label hover:bg-light-surface-container-low transition-colors duration-state-change mb-gutter-md">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+      </svg>
+      <span data-design-text-token="label-lg" class="text-label-lg">Continue with Google</span>
+    </button>
+
+    <p class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">
+      By continuing, you agree to PixelAI&#39;s <a href="#terms" class="text-light-primary underline">Terms of Service</a> and <a href="#privacy" class="text-light-primary underline">Privacy Policy</a>.
+    </p>
+  </dialog>
+
+  <script>
+    const range = document.getElementById('hero-compare-range');
+    const beforeLayer = document.getElementById('hero-before-layer');
+    const divider = document.getElementById('hero-divider');
+    if (range && beforeLayer && divider) {
+      range.addEventListener('input', (e) => {
+        const val = e.target.value + '%';
+        beforeLayer.style.width = val;
+        divider.style.left = val;
+      });
+    }
+  </script>
+
+
+</body></html>
